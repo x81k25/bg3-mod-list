@@ -1,0 +1,12 @@
+[project]
+name = "bg3mm"
+version = "0.1.0"
+description = "BG3 Modded Multiplayer - automated mod downloader and manager"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.49",
+    "requests>=2.31",
+]
+
+[project.scripts]
+bg3mm-download = "scripts.download_mods:main"

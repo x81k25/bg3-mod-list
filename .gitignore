@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Downloaded mods (too large for git, ~2GB)
+mods/*.zip
+mods/*.pak
+mods/download_manifest.json
+
+# Bundled tools (downloadable, ~12MB+)
+tools/BG3ModManager/
+tools/BG3ModManager_Latest.zip
+tools/ScriptExtender.zip
+
+# Exports (generated per-user)
+export/
+
+# Claude Code local settings (may contain API keys in permissions)
+.claude/settings.local.json
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
