@@ -17,13 +17,19 @@ from pathlib import Path
 
 import requests
 
-MODIO_API = "https://api.mod.io/v1"
+MODIO_API = "https://g-6715.modapi.io/v1"
 BG3_GAME_ID = 6715  # BG3 on mod.io
 DOWNLOAD_DIR = Path(__file__).parent.parent / "mods"
 
 # mod.io mods to download — name_id (URL slug) -> label
 MODS = {
     "mystras-spells": "Mystra's Spells",
+    "the-psion-unearthed-arcana-2025": "The Psion: UA 2025",
+    "ancient-mega-pack-rel": "Ancient Mega Pack + REL",
+    "call-your-companions-mm": "Call Your Companions",
+    "better-companion-stats": "Better Companion Stats",
+    "additional-class-stlyed-armours-wip1": "Class-themed Armours + Dyes",
+    "faeruncolors": "FaerunColors",
 }
 
 
@@ -60,12 +66,7 @@ def modio_get(endpoint: str, api_key: str, params: dict = None) -> dict:
 
 
 def find_game_id(api_key: str) -> int:
-    """Find the BG3 game ID on mod.io."""
-    data = modio_get("/games", api_key, {"_q": "Baldur"})
-    for game in data.get("data", []):
-        if "baldur" in game.get("name", "").lower():
-            print(f"  Found game: {game['name']} (id: {game['id']})")
-            return game["id"]
+    """Return the BG3 game ID on mod.io (game-specific domain already scoped)."""
     return BG3_GAME_ID
 
 

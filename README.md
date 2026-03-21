@@ -1,131 +1,220 @@
-# BG3 modded multiplayer setup
+# BG3 Modded 4-Player Co-Op Setup
 
-a guide for setting up a modded 4-player online co-op Baldur's Gate 3 playthrough.
+A curated list of 64 mods for a fully modded Baldur's Gate 3 online co-op playthrough (4 players on Steam PC). The focus is on new experiences: classes, encounters, companions, quests, loot, and spells — with quality-of-life improvements on top.
 
-## overview
+**All 4 players must install the exact same mods and versions.** Mod mismatches will cause multiplayer to fail or behave unpredictably.
 
-this project manages a curated mod list for BG3 (Patch 8+) focused on **new content** — encounters, classes, companions, quests — for 4-player co-op. all players must run identical mod lists.
+---
 
-## files
+## Prerequisites
 
-| file | purpose |
-|------|---------|
-| `bg3-modlist.md` | the curated mod list with categories, links, and compatibility notes |
-| `README.md` | this guide — human-readable installation walkthrough |
-| `CLAUDE.md` | AI assistant instructions — Claude Code can run the install autonomously |
-| `tools/BG3ModManager/` | bundled mod manager (pre-downloaded) |
-| `tools/ScriptExtender.zip` | bundled Script Extender (pre-downloaded) |
-| `export/` | exported mod list + archive for sharing with co-op players |
-
-## prerequisites
-
-- Baldur's Gate 3 (Patch 8+) installed via Steam or GOG
+- Baldur's Gate 3 (Patch 8+) installed via **Steam**
 - Windows 10/11
-- all 4 players following this same guide
+- ~5 GB of free disk space for mod files
+- All 4 players using this same package
 
-## key paths
+---
 
-you'll need to know two paths on your system:
+## Key Paths
 
-### BG3 install directory
-where the game is installed. contains `bin/bg3.exe`. common locations:
-- **Steam (default):** `C:\Program Files (x86)\Steam\steamapps\common\Baldurs Gate 3\`
-- **Steam (custom library):** `D:\SteamLibrary\steamapps\common\Baldurs Gate 3\` (or other drive)
-- **GOG:** `C:\Program Files (x86)\GOG Galaxy\Games\Baldurs Gate 3\`
+You need to know two paths on your system.
 
-to find yours: open Steam → right-click BG3 → Manage → Browse Local Files
+### BG3 Install Directory
 
-### BG3 AppData directory
-where mods, saves, and profiles live. always at:
+Where the game is installed. This folder contains a `bin\` subfolder with `bg3.exe` inside it. Common locations:
+- `C:\Program Files (x86)\Steam\steamapps\common\Baldurs Gate 3\`
+- `D:\SteamLibrary\steamapps\common\Baldurs Gate 3\`
+- `E:\SteamLibrary\steamapps\common\Baldurs Gate 3\`
+
+**To find yours:** Open Steam, right-click BG3, Manage > Browse Local Files.
+
+### BG3 AppData Directory
+
+Where mods, saves, and profiles live:
 - `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\`
-- (usually `C:\Users\<you>\AppData\Local\Larian Studios\Baldur's Gate 3\`)
+- Which usually resolves to: `C:\Users\<your-username>\AppData\Local\Larian Studios\Baldur's Gate 3\`
 
-the `Mods\` subfolder is where all `.pak` mod files go.
+**To get there:** Press `Win+R`, type `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3` and press Enter.
 
-## step 1: install the mod manager
+Inside this folder you should see `PlayerProfiles\` and `Mods\`. If the `Mods\` subfolder does not exist, create it.
 
-we use **LaughingLeader's BG3 Mod Manager** for load order control and easy sharing.
+---
 
-if using this repo, the mod manager is pre-downloaded in `tools/BG3ModManager/`. otherwise:
+## Install Steps
 
-1. go to [BG3 Mod Manager releases](https://github.com/LaughingLeader/BG3ModManager/releases)
-2. download the latest `BG3ModManager_Latest.zip`
-3. extract to a permanent location
-4. run `BG3ModManager.exe`
-5. on first launch, it should auto-detect your BG3 install. if not:
-   - set **Game Data Path** to `<BG3 install>/Data`
-   - set **Game Executable Path** to `<BG3 install>/bin/bg3.exe`
-6. confirm the **Mods folder** is detected at `<AppData>/Mods`
+This package contains everything you need. No mod manager, no Nexus account, no additional downloads required.
 
-## step 2: install Script Extender (required dependency)
+### Step 1: Copy Script Extender
 
-several mods (5e Spells, class mods, etc.) require Norbyte's Script Extender.
+Required by many mods. Copy:
 
-if using this repo, a copy is at `tools/ScriptExtender.zip`. otherwise:
+| Source (in this package) | Destination |
+|---|---|
+| `tools/ScriptExtender/DWrite.dll` | `<BG3 Install>/bin/DWrite.dll` |
 
-1. go to [Script Extender releases](https://github.com/Norbyte/bg3se/releases)
-2. download the latest `.zip` (named like `BG3SE-Updater-YYYYMMDD.zip`)
-3. extract `DWrite.dll` into your BG3 `bin/` folder (same folder as `bg3.exe`)
-4. the Script Extender loads and auto-updates when you launch BG3
+It must sit **next to `bg3.exe`** in the `bin\` folder.
 
-## step 3: download mods
+### Step 2: Copy .pak Mods
 
-download all mods from Nexus Mods. see `bg3-modlist.md` for the full list with links.
+Copy **all 58** `.pak` files from this package's `mods/` folder:
 
-for each mod:
-1. download the `.pak` file from Nexus Mods
-2. place it in `<AppData>/Mods/`
-3. the mod manager will detect it on next refresh
+| Source (in this package) | Destination |
+|---|---|
+| Everything in `mods/*.pak` (58 files) | `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\Mods\` |
 
-**tip:** create a Nexus Mods account for faster downloads. Premium allows direct download links.
+Make sure the `Mods\` folder exists first.
 
-## step 4: configure load order
+### Step 3: Copy NativeMod DLLs
 
-1. open BG3 Mod Manager
-2. all downloaded mods should appear in the left "inactive" panel
-3. drag mods from inactive to active (right panel)
-4. arrange load order per the `order` column in `bg3-modlist.md`
-5. click **Export Order** to save
+WASD Movement and Camera Tweaks are DLL-based mods. They do NOT go in the Mods folder.
 
-## step 5: export & share with co-op players
+| Source (in this package) | Destination |
+|---|---|
+| `tools/NativeMods/BG3WASD.dll` | `<BG3 Install>/bin/NativeMods/BG3WASD.dll` |
+| `tools/NativeMods/BG3WASD.toml` | `<BG3 Install>/bin/NativeMods/BG3WASD.toml` |
+| `tools/NativeMods/BG3NativeCameraTweaks.dll` | `<BG3 Install>/bin/NativeMods/BG3NativeCameraTweaks.dll` |
+| `tools/NativeMods/BG3NativeCameraTweaks.toml` | `<BG3 Install>/bin/NativeMods/BG3NativeCameraTweaks.toml` |
 
-this is the critical step for multiplayer.
+Create the `NativeMods\` folder inside `bin\` if it doesn't exist.
 
-### host:
-1. in BG3 Mod Manager: **File → Export Load Order to File** → save as `modlist.json`
-2. **File → Export Load Order to Archive (ZIP)** → creates a `.zip` with all `.pak` files + load order
-3. share the ZIP with your co-op partners (Google Drive, Discord, etc.)
+### Step 4: Install Party Limit Begone
 
-### other players:
-1. install BG3 Mod Manager (step 1)
-2. install Script Extender (step 2)
-3. extract all `.pak` files from the shared ZIP into your `<AppData>/Mods/` folder
-4. in BG3 Mod Manager: **File → Import Load Order from File** → select the shared `modlist.json`
-5. verify all mods show as active in the correct order
+Extract the contents of `mods/Party Limit Begone Standalone v3.4-327-*.zip` to your `<BG3 Install>/` directory (preserving the `Mods/` folder structure inside the zip).
 
-## step 6: test
+**Then run `PartyLimitBegonePatcher.bat`** to patch bg3.exe for multiplayer. Every player must do this.
 
-1. launch BG3 through Steam/GOG as normal (Script Extender hooks in automatically)
-2. verify mods are loaded on the main menu (check for new classes in character creation, etc.)
-3. start a multiplayer lobby
-4. have one other player join to verify mod sync works
-5. if a player gets kicked or sees "mod mismatch" — compare mod lists and versions
+### Step 5: Install Follow The Leader
 
-## troubleshooting
+Extract the contents of `mods/Over Time V2 With Vamp Scar-12589-*.zip` to `<BG3 Install>/Data/` (preserving the `Generated/` folder structure inside the zip).
 
-| issue | fix |
+### Step 6: Copy Load Order
+
+Copy the pre-configured `modsettings.lsx`:
+
+| Source (in this package) | Destination |
+|---|---|
+| `export/modsettings.lsx` | `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\modsettings.lsx` |
+
+This **overwrites** the existing `modsettings.lsx`. Back up the original if you have existing mods.
+
+### Step 7: Launch and Verify
+
+1. Launch BG3 from Steam as normal
+2. Dismiss the **"data mismatch" warning** — this is expected
+3. Go to **Character Creation**
+4. Check for modded classes: **Artificer**, **Blood Hunter**, **Mystic**, **Alchemist**, **Psion**
+5. If those classes appear, your mods are working
+
+---
+
+## What Goes Where — Summary
+
+| What | Where | Notes |
+|------|-------|-------|
+| `DWrite.dll` | `<BG3 Install>/bin/` | Next to `bg3.exe` |
+| All `mods/*.pak` files (58) | `<AppData>/Mods/` | Create folder if needed |
+| `BG3WASD.dll`, `.toml` | `<BG3 Install>/bin/NativeMods/` | Create folder if needed |
+| `BG3NativeCameraTweaks.dll`, `.toml` | `<BG3 Install>/bin/NativeMods/` | Create folder if needed |
+| Party Limit Begone files | `<BG3 Install>/Mods/` | Run patcher after extracting |
+| Follow The Leader files | `<BG3 Install>/Data/Generated/` | Loose files |
+| `modsettings.lsx` | `<AppData>/PlayerProfiles/Public/` | Overwrites existing file |
+
+**Load order files in `export/`:**
+- `modsettings.lsx` — XML format, copy directly to `<AppData>/PlayerProfiles/Public/`
+- `load_order_corrected.json` — JSON format, import into BG3 Mod Manager via File > Import Order from File, then Export to Game
+
+Where:
+- `<BG3 Install>` = your BG3 install directory (see Key Paths above)
+- `<AppData>` = `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\`
+
+---
+
+## Mod List Overview
+
+64 mods across these categories:
+
+| Category | Count | Highlights |
+|----------|-------|-----------|
+| Frameworks & Dependencies | 6 | Compatibility Framework, Script Extender, ImpUI |
+| Classes & Subclasses | 12 | Artificer, Blood Hunter, Mystic, Alchemist, Psion, Rangers, Clerics, Paladins |
+| Races | 2 | Fantastical Multiverse (54 races), DnD Expanded |
+| Spells | 3 | 5e Spells, Mystra's Spells, Metamagic Extended |
+| Encounters & Combat | 5 | Many More Monsters, Encounters Overhaul + Addon, NPCs w/ Subclasses, D20 Initiative |
+| Items & Loot | 9 | Ancient Mega Pack, FED AIO, Legendary Items, Rings Expanded, Soul Smithing |
+| Quests & Story | 3 | EA Scenes Restored, Fangs And Skulls, Family Legacy |
+| Companions | 5 | Bloodletter, More Reactive Companions, Camp Event Overhaul |
+| Progression & Feats | 2 | Expansion Level 13-20, Feats Extra |
+| Crafting | 2 | Crafting Skills Extra, Alchemy Transformations |
+| QoL & UI | 7 | Party Limit Begone, Bags Bags Bags, Faster TBG, Auto Food |
+| Cosmetic | 3 | Tav's Hair Salon, FaerunColors, Transmog Enhanced |
+| Non-pak installs | 3 | WASD Movement, Camera Tweaks, Follow The Leader |
+
+See `bg3-modlist.md` for the complete list with links, descriptions, and load order.
+
+---
+
+## Multiplayer Notes
+
+- **All 4 players must have identical mod files and versions.** Use this same package for everyone.
+- All players are on **Steam PC** — this is the best-supported scenario.
+- When joining a modded session, BG3 shows a **"data mismatch" warning** — **dismiss it**, this is normal.
+- The host creates the lobby; other players join via Steam invite.
+- **Party Limit Begone** requires each player to run `PartyLimitBegonePatcher.bat` on their own bg3.exe.
+- Do NOT add or remove mods mid-playthrough without coordinating with all players.
+- NativeMods (WASD, Camera) are client-side but keeping them identical is recommended.
+
+---
+
+## Known Issues
+
+- Some encounter mods stacking may cause difficulty spikes with a full 4-player party. If fights feel overwhelming, consider removing NPCs Have Subclasses and Feats first.
+- **Follow The Leader** (N:12589) has very low activity (16 endorsements) — may have issues on newer patches.
+- A few mods have unconfirmed Patch 8 status — see `docs/compatibility.md` for the full list.
+
+---
+
+## Troubleshooting
+
+| Issue | Fix |
 |-------|-----|
-| mod not showing up | verify `.pak` is in the correct `Mods` folder and is activated in the mod manager |
-| "mod mismatch" in co-op | all players must have identical mod files and load order — re-export and re-import |
-| game crashes on launch | disable mods one-by-one to find the conflict; check Patch 8 compatibility tag on Nexus |
-| Script Extender not loading | verify `DWrite.dll` is in the `bin/` folder next to `bg3.exe` |
-| mod manager can't find game | manually set Game Data Path and Game Executable Path in mod manager settings |
+| Modded classes don't appear in character creation | Verify all 58 `.pak` files are in the correct `Mods` folder and `modsettings.lsx` is in `PlayerProfiles\Public\` |
+| "Mod mismatch" in co-op | All players must use the exact same files from this package |
+| Game crashes on launch | Try removing `.pak` files one at a time to isolate the conflict. Start with newest mods. |
+| Script Extender not loading | Verify `DWrite.dll` is in `bin/` next to `bg3.exe` |
+| WASD/Camera mods not working | Verify Script Extender is installed and `bin\NativeMods\` contains the `.dll` files |
+| Party Limit Begone not working in MP | Run `PartyLimitBegonePatcher.bat` on bg3.exe. All players must do this. |
+| Cleric subclasses missing | Ensure Compatibility Framework and CF Patch for Modded Subclasses are both installed |
 
-## using Claude Code
+---
 
-if you have [Claude Code](https://claude.com/claude-code) installed, you can run the install semi-autonomously:
+## Package Contents
 
-1. clone this repo
-2. open a terminal in the repo directory
-3. run `claude` — it will read `CLAUDE.md` and follow the installation guide
-4. it will locate your BG3 install, set up the mod manager and Script Extender, and guide you through mod downloads
+```
+bg3mm/
+  README.md               # This file — human install guide
+  CLAUDE.md               # Claude Code automation guide
+  bg3-modlist.md           # Full mod list with descriptions, links, load order
+  docs/
+    compatibility.md      # Compatibility analysis — conflicts, deps, Patch 8 status
+    candidate-mod-list.md # Research list with approval status
+  export/
+    modsettings.lsx       # Pre-configured load order
+  mods/
+    *.pak                 # 58 .pak mod files
+  tools/
+    ScriptExtender/       # Norbyte's Script Extender (DWrite.dll)
+    NativeMods/           # WASD + Camera Tweaks DLLs
+    BG3ModManager/        # Optional mod manager GUI
+  scripts/                # Build/automation scripts
+```
+
+---
+
+## Using Claude Code
+
+If you have [Claude Code](https://claude.com/claude-code) installed, you can run the install semi-autonomously:
+
+1. Extract this package
+2. Open a terminal in the extracted directory
+3. Run `claude` — it will read `CLAUDE.md` and follow the installation guide
+4. It will locate your BG3 install, copy files to the right places, and verify the setup

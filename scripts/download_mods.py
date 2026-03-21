@@ -22,50 +22,85 @@ NEXUS_API = "https://api.nexusmods.com/v1"
 GAME_DOMAIN = "baldursgate3"
 DOWNLOAD_DIR = Path(__file__).parent.parent / "mods"
 
-# Mod ID -> label mapping from bg3-modlist.md
+# Mod ID -> label mapping — final mod list from compatibility.md
 MODS = {
-    # Encounters
-    11639: "Many More Monsters",
-    15886: "Extra Encounters and Minibosses",
-    2393:  "Additional Enemies - More Encounters and Fights",
-    7740:  "Encounters Overhaul",
-    13685: "Tactician Enhanced",
+    # Frameworks & Dependencies
+    1933:  "Compatibility Framework",
+    17062: "CF Patch for Modded Subclasses",
+    11061: "UtutsCoreLibrary",
+    1624:  "JWL Crafting Framework",
     # Classes & Subclasses
     1779:  "Artificer (All Subclasses)",
     5527:  "Blood Hunter Expanded",
     2786:  "Mystic Class",
+    14175: "The Alchemist (Class)",
     15141: "5e Barbarian Subclasses Combined",
     15060: "5e Fighter Subclasses Combined",
     15907: "5e Monk Subclasses Combined",
-    125:   "5e Spells",
+    15037: "5e Ranger Subclasses Combined",
+    432:   "Cleric Subclasses (Baltavi)",
+    477:   "Oath of Conquest Paladin",
+    10014: "Psionics - Wizard Subclass",
+    # Races
     215:   "Fantastical Multiverse",
     12409: "DnD Expanded",
+    # Spells
+    125:   "5e Spells",
+    405:   "Metamagic Extended",
+    # Encounters & Combat
+    11639: "Many More Monsters",
+    7740:  "Encounters Overhaul",
+    11063: "Encounters Overhaul Addon - 5e Spells",
+    17883: "NPCs Have Subclasses and Feats",
+    12024: "D20 Initiative",
+    # Items & Equipment
+    87:    "Basket Full of Equipment (SFW)",
+    12332: "The Treasure Trove",
+    146:   "Legendary Items",
+    1847:  "Rings Expanded",
+    1626:  "JWL Soul Smithing",
+    16328: "Fade's Equipment Distribution AIO",
+    17887: "FED Adds AMP Random Plugin",
+    # Quests & Story
+    16830: "Early Access Scenes Restored",
+    10618: "Fangs And Skulls",
+    251:   "Family Legacy",
     # Companions & NPCs
     13529: "The Bloodletter (Veilyn)",
-    4928:  "Full Custom Companions (Hirelings)",
-    16830: "Early Access Scenes Restored",
-    # Spells & Items
-    12332: "The Treasure Trove",
-    13824: "Fade's Equipment Distribution (FED)",
-    87:    "Basket Full of Equipment (SFW)",
+    5447:  "More Reactive Companions",
+    17753: "Camp Event Overhaul",
+    # Progression & Feats
+    279:   "Expansion Level 13-20 (Configurable)",
+    167:   "Feats Extra",
+    # Crafting
+    299:   "Crafting Skills Extra",
+    2910:  "Alchemy Solution Transformations",
     # QoL
     366:   "ImpUI (ImprovedUI)",
-    6956:  "Teleport Party To You",
+    4597:  "Better Inventory UI",
+    692:   "Highlight Everything",
+    899:   "Appearance Edit Enhanced",
     12589: "Follow The Leader",
     781:   "WASD Character Movement",
-    4597:  "Better Inventory UI",
-    7980:  "ContainersExtended",
-    692:   "Highlight Everything",
     945:   "Native Camera Tweaks",
-    899:   "Appearance Edit Enhanced",
-    12024: "D20 Initiative",
-    # Progression
-    377:   "UnlockLevelCurve (Level 13-20)",
+    327:   "Party Limit Begone",
+    880:   "Bags Bags Bags",
+    2861:  "Faster Turn Based Game",
+    6086:  "Auto Send Food to Camp",
+    # Cosmetic
+    213:   "Tav's Hair Salon",
+    2922:  "Transmog Enhanced",
 }
 
-# mod.io mods — not on Nexus, download manually or via in-game mod manager.
+# mod.io mods — download via mod.io API or in-game mod manager.
 MODIO_MODS = {
     "Mystra's Spells": "https://mod.io/g/baldursgate3/m/mystras-spells",
+    "The Psion: UA 2025": "https://mod.io/g/baldursgate3/m/the-psion-unearthed-arcana-2025",
+    "Ancient Mega Pack + REL": "https://mod.io/g/baldursgate3/m/ancient-mega-pack-rel",
+    "Call Your Companions": "https://mod.io/g/baldursgate3/m/call-your-companions-mm",
+    "Better Companion Stats": "https://mod.io/g/baldursgate3/m/better-companion-stats",
+    "Class-themed Armours + Dyes": "https://mod.io/g/baldursgate3/m/additional-class-stlyed-armours-wip1",
+    "FaerunColors": "https://mod.io/g/baldursgate3/m/faeruncolors",
 }
 
 
