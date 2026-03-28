@@ -7,12 +7,15 @@ __pycache__/
 # Downloaded mods (too large for git, ~2GB)
 mods/*.zip
 mods/*.pak
+mods/*.rar
 mods/download_manifest.json
 
 # Bundled tools (downloadable, ~12MB+)
 tools/BG3ModManager/
 tools/BG3ModManager_Latest.zip
 tools/ScriptExtender.zip
+tools/ScriptExtender/DWrite.dll
+tools/NativeMods/*.dll
 
 # Exports (generated per-user)
 export/
